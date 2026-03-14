@@ -1,0 +1,18 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Briefcase Body -->
+  <rect x="8" y="14" width="32" height="26" rx="3" fill="#2563EB" opacity="0.9"/>
+  
+  <!-- Briefcase Handle -->
+  <path d="M18 14V10C18 8.34315 19.3431 7 21 7H27C28.6569 7 30 8.34315 30 10V14" stroke="#2563EB" stroke-width="3" stroke-linecap="round"/>
+  
+  <!-- AI Circuit Pattern -->
+  <circle cx="16" cy="24" r="3" fill="white"/>
+  <circle cx="32" cy="24" r="3" fill="white"/>
+  <circle cx="24" cy="30" r="3" fill="white"/>
+  
+  <!-- Circuit Lines -->
+  <path d="M16 24L24 30L32 24" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- AI Spark/Dot -->
+  <circle cx="24" cy="18" r="2" fill="#10B981"/>
+</svg>

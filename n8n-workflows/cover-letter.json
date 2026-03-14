@@ -1,0 +1,84 @@
+{
+  "name": "Cover Letter Generation",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "cover-letter",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "webhook-node",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "model": "gemini-1.5-pro",
+        "messages": {
+          "values": [
+            {
+              "role": "user",
+              "content": "={{JSON.stringify($json.body)}}\n\nGenerate a professional cover letter based on the CV data and job description provided.\n\nStructure:\n- Opening paragraph: Express interest in the position and company\n- Body paragraph 1: Highlight relevant skills and experience from CV\n- Body paragraph 2: Connect skills to job requirements\n- Closing paragraph: Express enthusiasm and call to action\n\nFormat: Plain text, professional tone, 3-4 paragraphs, ~250-350 words.\n\nReturn ONLY the cover letter text, no JSON, no markdown."
+            }
+          ]
+        }
+      },
+      "id": "gemini-node",
+      "name": "Google Gemini",
+      "type": "@n8n/n8n-nodes-langchain.lmGoogleGemini",
+      "typeVersion": 1,
+      "position": [450, 300],
+      "credentials": {
+        "googleGeminiApi": {
+          "id": "google-gemini-credentials",
+          "name": "Google Gemini API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const response = $input.first().json;\nconst coverLetter = response.output || response.content || response.text || '';\n\nreturn {\n  cover_letter: coverLetter,\n  success: true\n};"
+      },
+      "id": "code-node",
+      "name": "Parse Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [650, 300]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Google Gemini",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini": {
+      "main": [
+        [
+          {
+            "node": "Parse Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 1,
+  "updatedAt": "2024-01-01T00:00:00.000Z",
+  "versionId": "cover-letter-v1"
+}

@@ -1,0 +1,84 @@
+{
+  "name": "CV Processing",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "cv-processing",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "webhook-node",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "model": "gemini-1.5-pro",
+        "messages": {
+          "values": [
+            {
+              "role": "user",
+              "content": "={{JSON.stringify($json.body)}}\n\nParse this CV and extract the following information in JSON format:\n{\n  \"skills\": [\"list of technical and soft skills\"],\n  \"experience_years\": number,\n  \"education\": \"highest education level\",\n  \"summary\": \"brief professional summary\",\n  \"work_history\": [{\"title\": \"\", \"company\": \"\", \"duration\": \"\", \"description\": \"\"}],\n  \"certifications\": [\"list of certifications\"]\n}\n\nReturn ONLY the JSON, no other text."
+            }
+          ]
+        }
+      },
+      "id": "gemini-node",
+      "name": "Google Gemini",
+      "type": "@n8n/n8n-nodes-langchain.lmGoogleGemini",
+      "typeVersion": 1,
+      "position": [450, 300],
+      "credentials": {
+        "googleGeminiApi": {
+          "id": "google-gemini-credentials",
+          "name": "Google Gemini API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const response = $input.first().json;\nlet parsedData;\n\ntry {\n  // Try to parse the response as JSON\n  const content = response.output || response.content || response.text;\n  parsedData = JSON.parse(content);\n} catch (error) {\n  // If parsing fails, return a default structure\n  parsedData = {\n    skills: [],\n    experience_years: 0,\n    education: \"\",\n    summary: \"\",\n    work_history: [],\n    certifications: []\n  };\n}\n\nreturn {\n  data: parsedData,\n  success: true\n};"
+      },
+      "id": "code-node",
+      "name": "Parse Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [650, 300]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Google Gemini",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini": {
+      "main": [
+        [
+          {
+            "node": "Parse Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 1,
+  "updatedAt": "2024-01-01T00:00:00.000Z",
+  "versionId": "cv-processing-v1"
+}

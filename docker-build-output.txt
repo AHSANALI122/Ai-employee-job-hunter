@@ -1,0 +1,158 @@
+﻿docker-compose : time="2026-03-11T16:38:32+05:00" level=warning msg="C:\\Users\\pakistan 
+pakistan\\OneDrive\\Documents\\GitHub\\AI-Employee\\docker-compose.yml: the attribute `version` is obsolete, it will 
+be ignored, please remove it to avoid potential confusion"
+At line:1 char:72
++ ... rive\Documents\GitHub\AI-Employee'; docker-compose build 2>&1 | Out-F ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (time="2026-03-1...tial confusion":String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Image ai-employee-frontend Building 
+ Image ai-employee-backend Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.25kB done
+#1 DONE 0.0s
+
+#2 [frontend internal] load build definition from Dockerfile
+#2 DONE 0.0s
+
+#3 [backend internal] load build definition from Dockerfile
+#3 transferring dockerfile: 611B 0.0s done
+#3 DONE 0.1s
+
+#2 [frontend internal] load build definition from Dockerfile
+#2 transferring dockerfile: 264B 0.0s done
+#2 DONE 0.1s
+
+#4 [frontend internal] load metadata for docker.io/library/node:20-alpine
+#4 ...
+
+#5 [backend internal] load metadata for docker.io/library/python:3.11-slim
+#5 DONE 2.3s
+
+#4 [frontend internal] load metadata for docker.io/library/node:20-alpine
+#4 DONE 2.4s
+
+#6 [backend internal] load .dockerignore
+#6 transferring context: 2B done
+#6 DONE 0.1s
+
+#7 [frontend 1/5] FROM docker.io/library/node:20-alpine@sha256:b88333c42c23fbd91596ebd7fd10de239cedab9617de04142dde7315e3bc0afa
+#7 resolve docker.io/library/node:20-alpine@sha256:b88333c42c23fbd91596ebd7fd10de239cedab9617de04142dde7315e3bc0afa 0.1s done
+#7 DONE 0.1s
+
+#8 [backend 1/7] FROM docker.io/library/python:3.11-slim@sha256:d6e4d224f70f9e0172a06a3a2eba2f768eb146811a349278b38fff3a36463b47
+#8 resolve docker.io/library/python:3.11-slim@sha256:d6e4d224f70f9e0172a06a3a2eba2f768eb146811a349278b38fff3a36463b47 0.1s done
+#8 DONE 0.1s
+
+#9 [backend 2/7] WORKDIR /app
+#9 CACHED
+
+#10 [frontend internal] load .dockerignore
+#10 transferring context: 2B done
+#10 DONE 0.1s
+
+#11 [backend 3/7] RUN apt-get update && apt-get install -y     gcc     && rm -rf /var/lib/apt/lists/*
+#11 1.427 Hit:1 http://deb.debian.org/debian trixie InRelease
+#11 1.777 Get:2 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+#11 1.972 Get:3 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+#11 2.147 Get:4 http://deb.debian.org/debian trixie/main amd64 Packages [9670 kB]
+#11 ...
+
+#12 [frontend 2/5] WORKDIR /app
+#12 CACHED
+
+#13 [frontend 3/5] COPY package*.json ./
+#13 CACHED
+
+#14 [backend internal] load build context
+#14 transferring context: 36.73kB 0.1s done
+#14 DONE 0.2s
+
+#15 [frontend internal] load build context
+#15 transferring context: 70.02kB 0.1s done
+#15 DONE 0.2s
+
+#16 [frontend 4/5] RUN npm install
+#16 ...
+
+#11 [backend 3/7] RUN apt-get update && apt-get install -y     gcc     && rm -rf /var/lib/apt/lists/*
+#11 80.99 Get:5 http://deb.debian.org/debian trixie-updates/main amd64 Packages [5412 B]
+#11 81.11 Get:6 http://deb.debian.org/debian-security trixie-security/main amd64 Packages [108 kB]
+#11 82.47 Fetched 9875 kB in 1min 21s (121 kB/s)
+#11 82.47 Reading package lists...
+#11 84.10 Reading package lists...
+#11 85.75 Building dependency tree...
+#11 86.07 Reading state information...
+#11 86.70 The following additional packages will be installed:
+#11 86.70   binutils binutils-common binutils-x86-64-linux-gnu cpp cpp-14
+#11 86.70   cpp-14-x86-64-linux-gnu cpp-x86-64-linux-gnu gcc-14 gcc-14-x86-64-linux-gnu
+#11 86.71   gcc-x86-64-linux-gnu libasan8 libatomic1 libbinutils libc-dev-bin libc6-dev
+#11 86.71   libcc1-0 libcrypt-dev libctf-nobfd0 libctf0 libgcc-14-dev libgomp1
+#11 86.71   libgprofng0 libhwasan0 libisl23 libitm1 libjansson4 liblsan0 libmpc3
+#11 86.71   libmpfr6 libquadmath0 libsframe1 libtsan2 libubsan1 linux-libc-dev manpages
+#11 86.71   manpages-dev rpcsvc-proto
+#11 86.72 Suggested packages:
+#11 86.73   binutils-doc gprofng-gui binutils-gold cpp-doc gcc-14-locales cpp-14-doc
+#11 86.73   gcc-multilib make autoconf automake libtool flex bison gdb gcc-doc
+#11 86.73   gcc-14-multilib gcc-14-doc gdb-x86-64-linux-gnu libc-devtools glibc-doc
+#11 86.73   man-browser
+#11 86.99 The following NEW packages will be installed:
+#11 86.99   binutils binutils-common binutils-x86-64-linux-gnu cpp cpp-14
+#11 86.99   cpp-14-x86-64-linux-gnu cpp-x86-64-linux-gnu gcc gcc-14
+#11 86.99   gcc-14-x86-64-linux-gnu gcc-x86-64-linux-gnu libasan8 libatomic1 libbinutils
+#11 87.00   libc-dev-bin libc6-dev libcc1-0 libcrypt-dev libctf-nobfd0 libctf0
+#11 87.00   libgcc-14-dev libgomp1 libgprofng0 libhwasan0 libisl23 libitm1 libjansson4
+#11 87.00   liblsan0 libmpc3 libmpfr6 libquadmath0 libsframe1 libtsan2 libubsan1
+#11 87.00   linux-libc-dev manpages manpages-dev rpcsvc-proto
+#11 87.66 0 upgraded, 38 newly installed, 0 to remove and 0 not upgraded.
+#11 87.66 Need to get 60.4 MB of archives.
+#11 87.66 After this operation, 222 MB of additional disk space will be used.
+#11 87.66 Get:1 http://deb.debian.org/debian trixie/main amd64 manpages all 6.9.1-1 [1393 kB]
+#11 100.8 Get:2 http://deb.debian.org/debian trixie/main amd64 libsframe1 amd64 2.44-3 [78.4 kB]
+#11 101.7 Get:3 http://deb.debian.org/debian trixie/main amd64 binutils-common amd64 2.44-3 [2509 kB]
+#11 109.7 Get:4 http://deb.debian.org/debian trixie/main amd64 libbinutils amd64 2.44-3 [534 kB]
+#11 110.8 Get:5 http://deb.debian.org/debian trixie/main amd64 libgprofng0 amd64 2.44-3 [808 kB]
+#11 112.1 Get:6 http://deb.debian.org/debian trixie/main amd64 libctf-nobfd0 amd64 2.44-3 [156 kB]
+#11 112.3 Get:7 http://deb.debian.org/debian trixie/main amd64 libctf0 amd64 2.44-3 [88.6 kB]
+#11 112.4 Get:8 http://deb.debian.org/debian trixie/main amd64 libjansson4 amd64 2.14-2+b3 [39.8 kB]
+#11 112.4 Get:9 http://deb.debian.org/debian trixie/main amd64 binutils-x86-64-linux-gnu amd64 2.44-3 [1014 kB]
+#11 115.0 Get:10 http://deb.debian.org/debian trixie/main amd64 binutils amd64 2.44-3 [265 kB]
+#11 116.0 Get:11 http://deb.debian.org/debian trixie/main amd64 libisl23 amd64 0.27-1 [659 kB]
+#11 119.1 Get:12 http://deb.debian.org/debian trixie/main amd64 libmpfr6 amd64 4.2.2-1 [729 kB]
+#11 ...
+
+#16 [frontend 4/5] RUN npm install
+#16 120.7 npm error code ETARGET
+#16 120.7 npm error notarget No matching version found for typescript@5.3.0.
+#16 120.7 npm error notarget In most cases you or one of your dependencies are requesting
+#16 120.7 npm error notarget a package version that doesn't exist.
+#16 120.7 npm notice
+#16 120.7 npm notice New major version of npm available! 10.8.2 -> 11.11.0
+#16 120.7 npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.11.0
+#16 120.7 npm notice To update run: npm install -g npm@11.11.0
+#16 120.7 npm notice
+#16 120.7 npm error A complete log of this run can be found in: /root/.npm/_logs/2026-03-11T11_37_49_093Z-debug-0.log
+#16 ERROR: process "/bin/sh -c npm install" did not complete successfully: exit code: 1
+
+#11 [backend 3/7] RUN apt-get update && apt-get install -y     gcc     && rm -rf /var/lib/apt/lists/*
+#11 CANCELED
+------
+ > [frontend 4/5] RUN npm install:
+120.7 npm error code ETARGET
+120.7 npm error notarget No matching version found for typescript@5.3.0.
+120.7 npm error notarget In most cases you or one of your dependencies are requesting
+120.7 npm error notarget a package version that doesn't exist.
+120.7 npm notice
+120.7 npm notice New major version of npm available! 10.8.2 -> 11.11.0
+120.7 npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.11.0
+120.7 npm notice To update run: npm install -g npm@11.11.0
+120.7 npm notice
+120.7 npm error A complete log of this run can be found in: /root/.npm/_logs/2026-03-11T11_37_49_093Z-debug-0.log
+------
+target frontend: failed to solve: process "/bin/sh -c npm install" did not complete successfully: exit code: 1
+
+
+
+View build details: docker-desktop://dashboard/build/default/default/5lnfvdly7ahkqcjwr9lcd1lb9
+

@@ -1,0 +1,115 @@
+{
+  "name": "Job Search",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "job-search",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "webhook-node",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://www.linkedin.com/jobs/search",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "keywords",
+              "value": "={{$json.body.query || ''}}"
+            },
+            {
+              "name": "location",
+              "value": "={{$json.body.location || 'Remote'}}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": false
+            }
+          }
+        }
+      },
+      "id": "http-node",
+      "name": "HTTP Request",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [450, 300]
+    },
+    {
+      "parameters": {
+        "model": "gemini-1.5-pro",
+        "messages": {
+          "values": [
+            {
+              "role": "user",
+              "content": "={{JSON.stringify($json.body)}}\n\nBased on this job search request, generate realistic job listings. Return a JSON array with this structure:\n[\n  {\n    \"title\": \"Job Title\",\n    \"company\": \"Company Name\",\n    \"location\": \"Location\",\n    \"job_type\": \"Full-time/Part-time/Contract/Remote\",\n    \"salary_range\": \"$X - $Y\",\n    \"description\": \"Job description...\",\n    \"linkedin_url\": \"https://www.linkedin.com/jobs/view/123456\",\n    \"source\": \"LinkedIn\",\n    \"match_score\": 85.0,\n    \"metadata\": {}\n  }\n]\n\nGenerate 10-15 relevant job listings based on the query. Return ONLY the JSON array."
+            }
+          ]
+        }
+      },
+      "id": "gemini-node",
+      "name": "Google Gemini",
+      "type": "@n8n/n8n-nodes-langchain.lmGoogleGemini",
+      "typeVersion": 1,
+      "position": [650, 300],
+      "credentials": {
+        "googleGeminiApi": {
+          "id": "google-gemini-credentials",
+          "name": "Google Gemini API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const response = $input.first().json;\nlet jobs;\n\ntry {\n  const content = response.output || response.content || response.text;\n  jobs = JSON.parse(content);\n} catch (error) {\n  jobs = [];\n}\n\nreturn {\n  jobs: jobs,\n  success: true\n};"
+      },
+      "id": "code-node",
+      "name": "Parse Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [850, 300]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Google Gemini",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini": {
+      "main": [
+        [
+          {
+            "node": "Parse Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 1,
+  "updatedAt": "2024-01-01T00:00:00.000Z",
+  "versionId": "job-search-v1"
+}

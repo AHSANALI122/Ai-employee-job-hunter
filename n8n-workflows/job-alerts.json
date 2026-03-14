@@ -1,0 +1,103 @@
+{
+  "name": "Job Alerts",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "schedule-node",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "model": "gemini-1.5-pro",
+        "messages": {
+          "values": [
+            {
+              "role": "user",
+              "content": "Search for new job opportunities based on these criteria:\n{{JSON.stringify($json.body.search_criteria)}}\n\nReturn a JSON array of new jobs found with structure:\n[\n  {\n    \"title\": \"Job Title\",\n    \"company\": \"Company Name\",\n    \"location\": \"Location\",\n    \"job_type\": \"Full-time\",\n    \"salary_range\": \"$X - $Y\",\n    \"description\": \"Brief description\",\n    \"linkedin_url\": \"https://linkedin.com/jobs/view/123\",\n    \"match_score\": 90\n  }\n]\n\nReturn 5-10 relevant jobs. ONLY return the JSON array."
+            }
+          ]
+        }
+      },
+      "id": "gemini-node",
+      "name": "Google Gemini",
+      "type": "@n8n/n8n-nodes-langchain.lmGoogleGemini",
+      "typeVersion": 1,
+      "position": [450, 300],
+      "credentials": {
+        "googleGeminiApi": {
+          "id": "google-gemini-credentials",
+          "name": "Google Gemini API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.BACKEND_URL || 'http://localhost:8000'}}/api/alerts/webhook",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "alert_id",
+              "value": "={{$json.alert_id}}"
+            },
+            {
+              "name": "jobs",
+              "value": "={{$json.jobs}}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "webhook-node",
+      "name": "Send to Backend",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [650, 300]
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Google Gemini",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini": {
+      "main": [
+        [
+          {
+            "node": "Send to Backend",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 1,
+  "updatedAt": "2024-01-01T00:00:00.000Z",
+  "versionId": "job-alerts-v1"
+}
